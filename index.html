@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rattanaporn | 60 Million Dreams Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #fce4ec;
+            --secondary-blue: #e3f2fd;
+            --accent-purple: #9b59b6;
+            --soft-gold: #f1c40f;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-blue));
+            color: var(--text-dark);
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .floating-numbers {
+            position: absolute;
+            font-size: 10rem;
+            font-weight: 700;
+            opacity: 0.1;
+            color: var(--accent-purple);
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 50px;
+            border-radius: 40px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--accent-purple);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color: #7f8c8d;
+        }
+
+        .lucky-text {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        /* Portfolio Cards */
+        .portfolio-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--accent-purple);
+            font-size: 1.8rem;
+        }
+
+        .card::after {
+            content: "JACKPOT #1";
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: var(--soft-gold);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .btn-lucky {
+            background: var(--accent-purple);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .btn-lucky:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="floating-numbers">60,000,000</div>
+        <div class="hero-content">
+            <p>Digital Portfolio of</p>
+            <h1>นางสาวรัตนาภรณ์ คำภาศรี</h1>
+            <p class="subtitle">Logistics Student | Creative Designer | <span class="lucky-text">Future Winner</span></p>
+            <a href="#projects" class="btn-lucky">สำรวจความสำเร็จ</a>
+        </div>
+    </section>
+
+    <section id="projects" class="portfolio-section">
+        <div class="grid">
+            <div class="card">
+                <div style="font-size: 3rem;">🚚</div>
+                <h3>Logistics Expert</h3>
+                <p>การจัดการระบบขนส่งที่แม่นยำ พร้อมพาทุกเป้าหมายไปสู่ความสำเร็จ</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 3rem;">✨</div>
+                <h3>Pastel Design</h3>
+                <p>สร้างสรรค์งานออกแบบโทนพาสเทลที่ละมุนตาและมีเอกลักษณ์</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 3rem;">🤖</div>
+                <h3>AI Innovation</h3>
+                <p>ก้าวล้ำด้วยการใช้เทคโนโลยี AI มาปรับใช้ในการทำงานจริง</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 50px; opacity: 0.6;">
+        <p>© 2026 Rattanaporn Khamphasri. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
