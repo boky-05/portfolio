@@ -3,24 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rattanaporn | 60 Million Dreams Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+    <title>Rattanaporn Portfolio | 60M Dreams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-pink: #fce4ec;
-            --secondary-blue: #e3f2fd;
-            --accent-purple: #9b59b6;
-            --soft-gold: #f1c40f;
-            --text-dark: #4a4a4a;
+            --pastel-pink: #fce4ec;
+            --pastel-blue: #e3f2fd;
+            --pastel-purple: #f3e5f5;
+            --main-purple: #9b59b6;
+            --gold: #f1c40f;
+            --dark-text: #444;
+            --light-text: #666;
+            --white-transparent: rgba(255, 255, 255, 0.6);
+            --white-border: rgba(255, 255, 255, 0.8);
+            --shadow-light: 0 20px 40px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 15px 30px rgba(155, 89, 182, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            margin: 0;
-            padding: 0;
             font-family: 'Kanit', sans-serif;
-            background: linear-gradient(135deg, var(--primary-pink), var(--secondary-blue));
-            color: var(--text-dark);
-            min-height: 100vh;
+            background: linear-gradient(120deg, var(--pastel-pink), var(--pastel-blue), var(--pastel-purple));
+            color: var(--dark-text);
+            overflow-x: hidden;
+            line-height: 1.6;
             scroll-behavior: smooth;
         }
 
@@ -29,156 +40,360 @@
             height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             text-align: center;
             position: relative;
         }
 
-        .floating-numbers {
+        .bg-lucky-number {
             position: absolute;
-            font-size: 10rem;
-            font-weight: 700;
-            opacity: 0.1;
-            color: var(--accent-purple);
-            z-index: 0;
-            animation: float 6s ease-in-out infinite;
+            font-size: 15vw;
+            font-weight: 800;
+            color: white;
+            opacity: 0.3;
+            z-index: -1;
+            animation: floating 4s ease-in-out infinite;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
         }
 
-        .hero-content {
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.4);
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-container {
+            background: var(--white-transparent);
             padding: 50px;
-            border-radius: 40px;
+            border-radius: 50px;
             backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            max-width: 800px;
+            border: 2px solid var(--white-border);
+            box-shadow: var(--shadow-light);
+            max-width: 80%;
+            animation: slideInUp 0.8s ease-out;
         }
 
         h1 {
-            font-size: 3.5rem;
-            margin: 0;
-            color: var(--accent-purple);
-            letter-spacing: 2px;
+            font-size: 3rem;
+            color: var(--main-purple);
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
         .subtitle {
-            font-size: 1.5rem;
-            margin-top: 10px;
-            color: #7f8c8d;
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 20px;
         }
 
-        .lucky-text {
-            color: #d4af37;
-            font-weight: 700;
+        .highlight {
+            color: #d483bc;
+            font-weight: 600;
         }
 
-        /* Portfolio Cards */
-        .portfolio-section {
-            padding: 100px 20px;
-            max-width: 1200px;
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--main-purple);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid Layout */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            gap: 25px;
         }
 
+        /* Card Styles */
         .card {
             background: white;
+            padding: 35px;
             border-radius: 30px;
-            padding: 40px;
             text-align: center;
             transition: all 0.3s ease;
+            border: 1px solid #eee;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
         }
 
         .card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-hover);
         }
 
         .card h3 {
-            color: var(--accent-purple);
-            font-size: 1.8rem;
+            color: var(--main-purple);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
         }
 
-        .card::after {
-            content: "JACKPOT #1";
+        .card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Jackpot Label */
+        .jackpot-label {
             position: absolute;
-            top: 15px;
-            right: -35px;
-            background: var(--soft-gold);
+            top: 10px;
+            right: -25px;
+            background: var(--gold);
             color: white;
-            padding: 5px 40px;
+            padding: 5px 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
             transform: rotate(45deg);
-            font-size: 0.7rem;
-            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(241, 196, 15, 0.3);
         }
 
-        .btn-lucky {
-            background: var(--accent-purple);
-            color: white;
-            padding: 15px 40px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
+        /* Button Styles */
+        .btn {
             display: inline-block;
-            margin-top: 30px;
-            transition: 0.3s;
+            padding: 12px 30px;
+            background: var(--main-purple);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--main-purple);
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Kanit', sans-serif;
         }
 
-        .btn-lucky:hover {
+        .btn:hover {
+            background: transparent;
+            color: var(--main-purple);
             transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--main-purple);
+        }
+
+        .btn-secondary:hover {
+            background: var(--main-purple);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(155, 89, 182, 0.1);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--light-text);
+            border-top: 1px solid rgba(155, 89, 182, 0.2);
+        }
+
+        footer p {
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .profile-container {
+                padding: 30px;
+                max-width: 90%;
+            }
+
+            .section {
+                padding: 50px 15px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .jackpot-label {
+                font-size: 0.65rem;
+                padding: 3px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .profile-container {
+                padding: 20px;
+                border-radius: 30px;
+            }
+
+            .card {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .card h3 {
+                font-size: 1.1rem;
+            }
+
+            .card-icon {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
 <body>
-
+    <!-- Hero Section -->
     <section class="hero">
-        <div class="floating-numbers">60,000,000</div>
-        <div class="hero-content">
-            <p>Digital Portfolio of</p>
-            <h1>นางสาวรัตนาภรณ์ คำภาศรี</h1>
-            <p class="subtitle">Logistics Student | Creative Designer | <span class="lucky-text">Future Winner</span></p>
-            <a href="#projects" class="btn-lucky">สำรวจความสำเร็จ</a>
+        <div class="bg-lucky-number">60M</div>
+        <div class="profile-container">
+            <h1>สวัสดีครับ! 👋</h1>
+            <p class="subtitle">ฉันชื่อ <span class="highlight">นางสาวรัตนาภรณ์ คำภาศรี</span></p>
+            <p class="subtitle">รหัสนักศึกษา: <span class="highlight">6650101664</span></p>
+            <p style="color: var(--light-text); margin: 20px 0;">
+                นักศึกษาคณะการจัดการโลจิสติกส์และคมนาคมขนส่ง<br>
+                สถาบันการจัดการปัญญาภิวัฒน์
+            </p>
+            <button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+                เรียนรู้เพิ่มเติม ↓
+            </button>
         </div>
     </section>
 
-    <section id="projects" class="portfolio-section">
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2 class="section-title">เกี่ยวกับคณะของฉัน 📚</h2>
         <div class="grid">
             <div class="card">
-                <div style="font-size: 3rem;">🚚</div>
-                <h3>Logistics Expert</h3>
-                <p>การจัดการระบบขนส่งที่แม่นยำ พร้อมพาทุกเป้าหมายไปสู่ความสำเร็จ</p>
+                <span class="card-icon">🚚</span>
+                <h3>การขนส่ง</h3>
+                <p>ศึกษาเรื่องระบบการขนส่งสินค้าและการจัดการลอจิสติกส์อย่างมีประสิทธิภาพ</p>
             </div>
             <div class="card">
-                <div style="font-size: 3rem;">✨</div>
-                <h3>Pastel Design</h3>
-                <p>สร้างสรรค์งานออกแบบโทนพาสเทลที่ละมุนตาและมีเอกลักษณ์</p>
+                <span class="card-icon">📦</span>
+                <h3>โลจิสติกส์</h3>
+                <p>เพื่อให้สินค้าถึงจุดหมายได้อย่างถูกต้อง ทันเวลา และประหยัดค่าใช้จ่าย</p>
             </div>
             <div class="card">
-                <div style="font-size: 3rem;">🤖</div>
-                <h3>AI Innovation</h3>
-                <p>ก้าวล้ำด้วยการใช้เทคโนโลยี AI มาปรับใช้ในการทำงานจริง</p>
+                <span class="card-icon">🌐</span>
+                <h3>คมนาคม</h3>
+                <p>การจัดการคมนาคมในด้านต่าง ๆ เพื่อให้การเคลื่อนไหวเป็นไปอย่างราบรื่น</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">💼</span>
+                <h3>การจัดการ</h3>
+                <p>พัฒนาทักษะการจัดการโครงการและการบริหารจัดการทรัพยากร</p>
+                <div class="jackpot-label">⭐ 60M</div>
             </div>
         </div>
     </section>
 
-    <footer style="text-align: center; padding: 50px; opacity: 0.6;">
-        <p>© 2026 Rattanaporn Khamphasri. All rights reserved.</p>
-    </footer>
+    <!-- Skills Section -->
+    <section class="section" style="background: rgba(255, 255, 255, 0.5); margin: 0; padding: 80px 20px;">
+        <h2 class="section-title">ทักษะของฉัน 💪</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="card-icon">🎯</span>
+                <h3>การวางแผน</h3>
+                <p>ความสามารถในการวางแผนและการตัดสินใจในการบริหารจัดการ</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>การวิเคราะห์ข้อมูล</h3>
+                <p>ทำความเข้าใจข้อมูลและนำมาใช้ในการแก้ปัญหาทางธุรกิจ</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">👥</span>
+                <h3>ทีมเวิร์ก</h3>
+                <p>ความสามารถในการทำงานเป็นทีม และสื่อสารอย่างมีประสิทธิภาพ</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🔄</span>
+                <h3>การปรับตัว</h3>
+                <p>พร้อมเรียนรู้และปรับตัวกับสถานการณ์ที่เปลี่ยนแปลง</p>
+            </div>
+        </div>
+    </section>
 
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2 class="section-title">ติดต่อฉัน 📧</h2>
+        <div style="text-align: center; max-width: 500px; margin: 0 auto;">
+            <p style="color: var(--light-text); margin-bottom: 30px;">
+                หากสนใจหรือมีข้อสงสัยเกี่ยวกับคณะการจัดการโลจิสติกส์และคมนาคมขนส่ง 
+                สามารถติดต่อฉันได้ตามช่องทางข้างล่าง
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="mailto:contact@example.com" class="btn">📧 อีเมล</a>
+                <a href="#" class="btn btn-secondary">💬 LINE</a>
+                <a href="#" class="btn btn-secondary">🔗 LinkedIn</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Rattanaporn Khampharp | 60M Dreams</p>
+        <p>สถาบันการจัดการปัญญาภิวัฒน์</p>
+        <p style="font-size: 0.9rem; margin-top: 15px;">Design with ❤️ for Logistics & Transportation Management</p>
+    </footer>
 </body>
 </html>
